@@ -1,0 +1,637 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Мобильный мир - лучшие телефоны</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background-color: #f5f5f5;
+            color: #333;
+            line-height: 1.6;
+        }
+        
+        .container {
+            width: 100%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 15px;
+        }
+        
+        /* Шапка */
+        header {
+            background: linear-gradient(135deg, #1a237e, #3949ab);
+            color: white;
+            padding: 20px 0;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+        
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .logo {
+            font-size: 24px;
+            font-weight: bold;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .logo i {
+            color: #ffd600;
+        }
+        
+        .menu-toggle {
+            display: none;
+            background: none;
+            border: none;
+            color: white;
+            font-size: 24px;
+            cursor: pointer;
+        }
+        
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 25px;
+        }
+        
+        nav a {
+            color: white;
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+        
+        nav a:hover {
+            color: #ffd600;
+        }
+        
+        /* Герой-секция */
+        .hero {
+            background: linear-gradient(rgba(0,0,0,0.7), rgba(0,0,0,0.7)), url('https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?ixlib=rb-4.0.3&auto=format&fit=crop&w=1200&q=80');
+            background-size: cover;
+            background-position: center;
+            color: white;
+            text-align: center;
+            padding: 100px 20px;
+            margin-bottom: 40px;
+        }
+        
+        .hero h1 {
+            font-size: 2.5rem;
+            margin-bottom: 20px;
+        }
+        
+        .hero p {
+            font-size: 1.2rem;
+            max-width: 800px;
+            margin: 0 auto 30px;
+        }
+        
+        .btn {
+            display: inline-block;
+            background: #3949ab;
+            color: white;
+            padding: 12px 30px;
+            border-radius: 30px;
+            text-decoration: none;
+            font-weight: bold;
+            transition: all 0.3s;
+            border: none;
+            cursor: pointer;
+        }
+        
+        .btn:hover {
+            background: #ffd600;
+            color: #333;
+            transform: translateY(-3px);
+        }
+        
+        /* Секция категорий */
+        .section-title {
+            text-align: center;
+            margin: 40px 0 30px;
+            font-size: 2rem;
+            color: #1a237e;
+        }
+        
+        .categories {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 25px;
+            margin-bottom: 50px;
+        }
+        
+        .category-card {
+            background: white;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            transition: transform 0.3s;
+        }
+        
+        .category-card:hover {
+            transform: translateY(-10px);
+        }
+        
+        .category-img {
+            height: 200px;
+            overflow: hidden;
+        }
+        
+        .category-img img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s;
+        }
+        
+        .category-card:hover .category-img img {
+            transform: scale(1.1);
+        }
+        
+        .category-info {
+            padding: 20px;
+        }
+        
+        .category-info h3 {
+            margin-bottom: 10px;
+            color: #1a237e;
+        }
+        
+        /* Секция популярных телефонов */
+        .phones {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 30px;
+            margin-bottom: 50px;
+        }
+        
+        .phone-card {
+            background: white;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+        
+        .phone-img {
+            height: 250px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: #f8f9fa;
+            padding: 20px;
+        }
+        
+        .phone-img img {
+            max-width: 100%;
+            max-height: 100%;
+            transition: transform 0.5s;
+        }
+        
+        .phone-card:hover .phone-img img {
+            transform: scale(1.05);
+        }
+        
+        .phone-info {
+            padding: 20px;
+        }
+        
+        .phone-info h3 {
+            margin-bottom: 10px;
+            color: #1a237e;
+        }
+        
+        .phone-price {
+            color: #388e3c;
+            font-size: 1.5rem;
+            font-weight: bold;
+            margin: 10px 0;
+        }
+        
+        .phone-features {
+            list-style: none;
+            margin: 15px 0;
+        }
+        
+        .phone-features li {
+            padding: 5px 0;
+            border-bottom: 1px dashed #eee;
+        }
+        
+        .phone-features li:last-child {
+            border-bottom: none;
+        }
+        
+        .phone-features i {
+            color: #ffd600;
+            margin-right: 8px;
+        }
+        
+        /* Футер */
+        footer {
+            background: #1a237e;
+            color: white;
+            padding: 50px 0 20px;
+            margin-top: 50px;
+        }
+        
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 40px;
+            margin-bottom: 30px;
+        }
+        
+        .footer-column h3 {
+            margin-bottom: 20px;
+            font-size: 1.3rem;
+            position: relative;
+            padding-bottom: 10px;
+        }
+        
+        .footer-column h3::after {
+            content: '';
+            position: absolute;
+            left: 0;
+            bottom: 0;
+            width: 50px;
+            height: 3px;
+            background: #ffd600;
+        }
+        
+        .footer-links {
+            list-style: none;
+        }
+        
+        .footer-links li {
+            margin-bottom: 10px;
+        }
+        
+        .footer-links a {
+            color: #ddd;
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+        
+        .footer-links a:hover {
+            color: #ffd600;
+        }
+        
+        .social-icons {
+            display: flex;
+            gap: 15px;
+            margin-top: 20px;
+        }
+        
+        .social-icons a {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 40px;
+            height: 40px;
+            background: rgba(255,255,255,0.1);
+            border-radius: 50%;
+            color: white;
+            transition: all 0.3s;
+        }
+        
+        .social-icons a:hover {
+            background: #ffd600;
+            color: #333;
+            transform: translateY(-5px);
+        }
+        
+        .copyright {
+            text-align: center;
+            padding-top: 20px;
+            border-top: 1px solid rgba(255,255,255,0.1);
+            font-size: 0.9rem;
+            color: #aaa;
+        }
+        
+        /* Адаптивность */
+        @media (max-width: 768px) {
+            .header-content {
+                flex-direction: column;
+                gap: 15px;
+            }
+            
+            .menu-toggle {
+                display: block;
+                position: absolute;
+                top: 20px;
+                right: 20px;
+            }
+            
+            nav {
+                width: 100%;
+                display: none;
+            }
+            
+            nav.active {
+                display: block;
+            }
+            
+            nav ul {
+                flex-direction: column;
+                gap: 0;
+                margin-top: 15px;
+            }
+            
+            nav li {
+                padding: 10px 0;
+                border-bottom: 1px solid rgba(255,255,255,0.1);
+            }
+            
+            .hero h1 {
+                font-size: 2rem;
+            }
+            
+            .hero p {
+                font-size: 1rem;
+            }
+            
+            .categories, .phones {
+                grid-template-columns: 1fr;
+            }
+        }
+        
+        @media (min-width: 769px) and (max-width: 1024px) {
+            .categories, .phones {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+        
+        /* Анимации */
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        .fade-in {
+            animation: fadeIn 0.8s ease-out;
+        }
+    </style>
+</head>
+<body>
+    <!-- Шапка сайта -->
+    <header>
+        <div class="container">
+            <div class="header-content">
+                <div class="logo">
+                    <i class="fas fa-mobile-alt"></i>
+                    <span>Мобильный мир</span>
+                </div>
+                
+                <button class="menu-toggle" id="menuToggle">
+                    <i class="fas fa-bars"></i>
+                </button>
+                
+                <nav id="mainNav">
+                    <ul>
+                        <li><a href="#home">Главная</a></li>
+                        <li><a href="#categories">Категории</a></li>
+                        <li><a href="#phones">Телефоны</a></li>
+                        <li><a href="#about">О нас</a></li>
+                        <li><a href="#contact">Контакты</a></li>
+                    </ul>
+                </nav>
+            </div>
+        </div>
+    </header>
+
+    <!-- Герой-секция -->
+    <section class="hero" id="home">
+        <div class="container">
+            <h1 class="fade-in">Лучшие телефоны 2024 года</h1>
+            <p class="fade-in">Откройте для себя новейшие смартфоны с передовыми технологиями. Высокая производительность, потрясающие камеры и инновационный дизайн.</p>
+            <a href="#phones" class="btn fade-in">Смотреть каталог</a>
+        </div>
+    </section>
+
+    <!-- Секция категорий -->
+    <section id="categories">
+        <div class="container">
+            <h2 class="section-title">Категории телефонов</h2>
+            <div class="categories">
+                <div class="category-card fade-in">
+                    <div class="category-img">
+                        <img src="https://images.unsplash.com/photo-1592899677977-9c10ca588bbd?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Флагманы">
+                    </div>
+                    <div class="category-info">
+                        <h3>Флагманы</h3>
+                        <p>Топовые модели с максимальной производительностью и инновационными функциями.</p>
+                        <a href="#" class="btn" style="margin-top: 15px; padding: 8px 20px; font-size: 0.9rem;">Подробнее</a>
+                    </div>
+                </div>
+                
+                <div class="category-card fade-in">
+                    <div class="category-img">
+                        <img src="https://images.unsplash.com/photo-1598327105666-5b89351aff97?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Бюджетные">
+                    </div>
+                    <div class="category-info">
+                        <h3>Бюджетные</h3>
+                        <p>Качественные телефоны по доступным ценам с оптимальным набором функций.</p>
+                        <a href="#" class="btn" style="margin-top: 15px; padding: 8px 20px; font-size: 0.9rem;">Подробнее</a>
+                    </div>
+                </div>
+                
+                <div class="category-card fade-in">
+                    <div class="category-img">
+                        <img src="https://images.unsplash.com/photo-1592750475338-74b7b21085ab?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Геймерские">
+                    </div>
+                    <div class="category-info">
+                        <h3>Геймерские</h3>
+                        <p>Мощные устройства для комфортной игры с высокой частотой обновления экрана.</p>
+                        <a href="#" class="btn" style="margin-top: 15px; padding: 8px 20px; font-size: 0.9rem;">Подробнее</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Секция популярных телефонов -->
+    <section id="phones">
+        <div class="container">
+            <h2 class="section-title">Популярные модели</h2>
+            <div class="phones">
+                <div class="phone-card fade-in">
+                    <div class="phone-img">
+                        <img src="https://images.unsplash.com/photo-1695048133142-1a20484d2569?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="iPhone 15 Pro">
+                    </div>
+                    <div class="phone-info">
+                        <h3>iPhone 15 Pro</h3>
+                        <p>Новейший флагман Apple с процессором A17 Pro и титановым корпусом.</p>
+                        <div class="phone-price">от 99 990 ₽</div>
+                        <ul class="phone-features">
+                            <li><i class="fas fa-check"></i> Дисплей 6.1" Super Retina XDR</li>
+                            <li><i class="fas fa-check"></i> 48 Мп основная камера</li>
+                            <li><i class="fas fa-check"></i> 8 ГБ оперативной памяти</li>
+                            <li><i class="fas fa-check"></i> Аккумулятор на весь день</li>
+                        </ul>
+                        <a href="#" class="btn">Купить сейчас</a>
+                    </div>
+                </div>
+                
+                <div class="phone-card fade-in">
+                    <div class="phone-img">
+                        <img src="https://images.unsplash.com/photo-1678652173888-6d57e01dffd2?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Samsung Galaxy S24">
+                    </div>
+                    <div class="phone-info">
+                        <h3>Samsung Galaxy S24 Ultra</h3>
+                        <p>Мощный Android-смартфон с поддержкой искусственного интеллекта.</p>
+                        <div class="phone-price">от 89 990 ₽</div>
+                        <ul class="phone-features">
+                            <li><i class="fas fa-check"></i> Дисплей 6.8" Dynamic AMOLED 2X</li>
+                            <li><i class="fas fa-check"></i> 200 Мп основная камера</li>
+                            <li><i class="fas fa-check"></i> 12 ГБ оперативной памяти</li>
+                            <li><i class="fas fa-check"></i> Стилус S Pen в комплекте</li>
+                        </ul>
+                        <a href="#" class="btn">Купить сейчас</a>
+                    </div>
+                </div>
+                
+                <div class="phone-card fade-in">
+                    <div class="phone-img">
+                        <img src="https://images.unsplash.com/photo-1598327105854-c8674faddf74?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Xiaomi 14 Pro">
+                    </div>
+                    <div class="phone-info">
+                        <h3>Xiaomi 14 Pro</h3>
+                        <p>Флагман от Xiaomi с камерой Leica и самым ярким экраном на рынке.</p>
+                        <div class="phone-price">от 69 990 ₽</div>
+                        <ul class="phone-features">
+                            <li><i class="fas fa-check"></i> Дисплей 6.73" LTPO AMOLED</li>
+                            <li><i class="fas fa-check"></i> 50 Мп тройная камера Leica</li>
+                            <li><i class="fas fa-check"></i> 12 ГБ оперативной памяти</li>
+                            <li><i class="fas fa-check"></i> Быстрая зарядка 120 Вт</li>
+                        </ul>
+                        <a href="#" class="btn">Купить сейчас</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Футер -->
+    <footer id="contact">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-column">
+                    <h3>Мобильный мир</h3>
+                    <p>Мы предлагаем лучшие мобильные телефоны по доступным ценам. Широкий выбор, гарантия качества и профессиональная консультация.</p>
+                    <div class="social-icons">
+                        <a href="#"><i class="fab fa-vk"></i></a>
+                        <a href="#"><i class="fab fa-telegram"></i></a>
+                        <a href="#"><i class="fab fa-youtube"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                    </div>
+                </div>
+                
+                <div class="footer-column">
+                    <h3>Быстрые ссылки</h3>
+                    <ul class="footer-links">
+                        <li><a href="#home">Главная</a></li>
+                        <li><a href="#categories">Категории</a></li>
+                        <li><a href="#phones">Популярные модели</a></li>
+                        <li><a href="#">Акции и скидки</a></li>
+                        <li><a href="#">Доставка и оплата</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-column">
+                    <h3>Контакты</h3>
+                    <ul class="footer-links">
+                        <li><i class="fas fa-map-marker-alt"></i> Москва, ул. Технологическая, 12</li>
+                        <li><i class="fas fa-phone"></i> +7 (495) 123-45-67</li>
+                        <li><i class="fas fa-envelope"></i> info@mobile-world.ru</li>
+                        <li><i class="fas fa-clock"></i> Пн-Пт: 9:00-20:00, Сб-Вс: 10:00-18:00</li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="copyright">
+                <p>&copy; 2024 Мобильный мир. Все права защищены.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Мобильное меню
+        const menuToggle = document.getElementById('menuToggle');
+        const mainNav = document.getElementById('mainNav');
+        
+        menuToggle.addEventListener('click', () => {
+            mainNav.classList.toggle('active');
+        });
+        
+        // Плавная прокрутка
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                e.preventDefault();
+                
+                const targetId = this.getAttribute('href');
+                if(targetId === '#') return;
+                
+                const targetElement = document.querySelector(targetId);
+                if(targetElement) {
+                    window.scrollTo({
+                        top: targetElement.offsetTop - 80,
+                        behavior: 'smooth'
+                    });
+                    
+                    // Закрываем мобильное меню после клика
+                    if(window.innerWidth <= 768) {
+                        mainNav.classList.remove('active');
+                    }
+                }
+            });
+        });
+        
+        // Анимация появления элементов при скролле
+        const fadeElements = document.querySelectorAll('.fade-in');
+        
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if(entry.isIntersecting) {
+                    entry.target.style.animation = 'fadeIn 0.8s ease-out forwards';
+                    observer.unobserve(entry.target);
+                }
+            });
+        }, {
+            threshold: 0.1
+        });
+        
+        fadeElements.forEach(el => {
+            el.style.opacity = '0';
+            observer.observe(el);
+        });
+        
+        // Имитация добавления товара в корзину
+        const buyButtons = document.querySelectorAll('.phone-card .btn');
+        
+        buyButtons.forEach(button => {
+            button.addEventListener('click', function(e) {
+                e.preventDefault();
+                const phoneName = this.closest('.phone-card').querySelector('h3').textContent;
+                alert(`Товар "${phoneName}" добавлен в корзину!`);
+            });
+        });
+    </script>
+</body>
+</html>
